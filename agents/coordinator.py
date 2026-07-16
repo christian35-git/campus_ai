@@ -1,17 +1,25 @@
+from agents.router import Router
+
 class Coordinator:
 
     def __init__(self):
 
         self.agents = {}
 
+        self.router = Router ()
+
     def register(self, name, agent):
 
         self.agents[name] = agent    
 
-    def execute(self, agent_name, task):
+    def handle_request(self, message):
 
-        if agent_name not in self.agents:
+        agent_name = self.router.detect_agent(message)
 
-            return "Agent introuvable."
 
-        return self.agents[agent_name].execute(task)    
+        if agent_name is None:
+
+            return "Je ne comprends pas la demande."
+
+
+        return self.agents[agent_name].execute(message)  

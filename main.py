@@ -1,46 +1,19 @@
+from agents.coordinator import Coordinator
 from agents.notes_agent import NotesAgent
 from agents.finance_agent import FinanceAgent
 from agents.timetable_agent import TimetableAgent
-from agents.coordinator import Coordinator
 
 # Créer le coordinateur
 coordinator = Coordinator()
 
-coordinator.register(
+# Enregistrer les agents
+coordinator.register("notes", NotesAgent())
+coordinator.register("finance", FinanceAgent())
+coordinator.register("timetable", TimetableAgent())
 
-    "notes",
+# Test
+question = "comment mon facture"
 
-    NotesAgent()
+response = coordinator.handle_request(question)
 
-)
-
-# enregistrer les agents
-coordinator.register(
-
-    "finance",
-
-    FinanceAgent()
-
-)
-
-coordinator.register(
-
-    "timetable",
-
-    TimetableAgent()
-
-)
-
-#test
-print(
-
-    coordinator.execute(
-
-        "notes",
-
-        "Donne les notes"
-
-    )
-
-)
-
+print(response)
